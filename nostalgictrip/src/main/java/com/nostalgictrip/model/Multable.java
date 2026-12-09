@@ -1,5 +1,5 @@
 package com.nostalgictrip.model;
 
-public class Multable {
-    
+public interface Multable {
+    double calcularMulta(int diasAtraso);
 }
