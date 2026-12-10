@@ -23,9 +23,19 @@ public class Album extends Cassette {
         return diasAtraso > 0 ? diasAtraso * 500.0 : 0.0;
     }
 
-    public String getGenero() { return genero; }
-    public void setGenero(String genero) { this.genero = genero; }
+    public String getGenero() {
+     return genero;
+    }
 
-    public int getCantidadPistas() { return cantidadPistas; }
-    public void setCantidadPistas(int cantidadPistas) { this.cantidadPistas = cantidadPistas; }
+    public void setGenero(String genero) { 
+        this.genero = genero;
+    }
+
+    public int getCantidadPistas() { 
+        return cantidadPistas;
+    }
+
+    public void setCantidadPistas(int cantidadPistas) { 
+        this.cantidadPistas = cantidadPistas; 
+    }
 }

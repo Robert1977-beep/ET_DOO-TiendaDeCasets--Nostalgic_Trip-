@@ -37,19 +37,42 @@ public class Cliente {
         return arriendosActivos.remove(cassette);
     }
 
-    public String getRut() { return rut; }
-    public void setRut(String rut) { this.rut = rut; }
+    public String getRut() {
+     return rut; 
+    }
 
-    public String getNombre() { return nombre; }
-    public void setNombre(String nombre) { this.nombre = nombre; }
+    public void setRut(String rut) { 
+        this.rut = rut; 
+    }
 
-    public String getTelefono() { return telefono; }
-    public void setTelefono(String telefono) { this.telefono = telefono; }
+    public String getNombre() { 
+        return nombre; 
+    }
 
-    public String getCorreo() { return correo; }
-    public void setCorreo(String correo) { this.correo = correo; }
 
-    public List<Cassette> getArriendosActivos() { return arriendosActivos; }
+    public void setNombre(String nombre) { 
+        this.nombre = nombre; 
+    }
+
+    public String getTelefono() {
+         return telefono;
+    }
+    public void setTelefono(String telefono) { 
+        this.telefono = telefono;
+    }
+
+    public String getCorreo() { 
+        return correo; 
+    }
+
+    public void setCorreo(String correo) { 
+        this.correo = correo; 
+    }
+
+    public List<Cassette> getArriendosActivos() { 
+        return arriendosActivos; 
+    }
+
     public void setArriendosActivos(List<Cassette> arriendosActivos) {
         this.arriendosActivos = arriendosActivos != null ? arriendosActivos : new ArrayList<>();
     }

@@ -23,9 +23,19 @@ public class EdicionColeccion extends Cassette {
         return diasAtraso > 0 ? diasAtraso * 1500.0 : 0.0;
     }
 
-    public int getNumeroEdicion() { return numeroEdicion; }
-    public void setNumeroEdicion(int numeroEdicion) { this.numeroEdicion = numeroEdicion; }
+    public int getNumeroEdicion() {
+         return numeroEdicion;
+    }
 
-    public String getConservacion() { return conservacion; }
-    public void setConservacion(String conservacion) { this.conservacion = conservacion; }
+    public void setNumeroEdicion(int numeroEdicion) {
+         this.numeroEdicion = numeroEdicion; 
+    }
+
+    public String getConservacion() { 
+        return conservacion; 
+    }
+
+    public void setConservacion(String conservacion) { 
+        this.conservacion = conservacion; 
+    }
 }

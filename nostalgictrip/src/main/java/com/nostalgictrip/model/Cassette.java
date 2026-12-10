@@ -24,27 +24,60 @@ public abstract class Cassette implements Multable {
 
     public abstract double calcularCostoArriendo();
 
-    public String getCodigo() { return codigo; }
-    public void setCodigo(String codigo) { this.codigo = codigo; }
+    public String getCodigo() { 
+        return codigo; 
+    }
+    public void setCodigo(String codigo) { 
+        this.codigo = codigo;
+    }
 
-    public String getTitulo() { return titulo; }
-    public void setTitulo(String titulo) { this.titulo = titulo; }
+    public String getTitulo() { 
+        return titulo;
+    }
+    public void setTitulo(String titulo) { 
+        this.titulo = titulo;
+    }
 
-    public String getArtista() { return artista; }
-    public void setArtista(String artista) { this.artista = artista; }
+    public String getArtista() { 
+        return artista;
+    }
 
-    public int getAnio() { return anio; }
-    public void setAnio(int anio) { this.anio = anio; }
+    public void setArtista(String artista) { 
+        this.artista = artista;
+    }
 
-    public int getDuracionMin() { return duracionMin; }
-    public void setDuracionMin(int duracionMin) { this.duracionMin = duracionMin; }
+    public int getAnio() { 
+        return anio;
+    }
+    public void setAnio(int anio) { 
+        this.anio = anio;
+    }
 
-    public int getDiasArriendo() { return diasArriendo; }
-    public void setDiasArriendo(int diasArriendo) { this.diasArriendo = diasArriendo; }
+    public int getDuracionMin() { 
+        return duracionMin;
+    }
+    public void setDuracionMin(int duracionMin) { 
+        this.duracionMin = duracionMin;
+    }
 
-    public double getTarifaDiaria() { return tarifaDiaria; }
-    public void setTarifaDiaria(double tarifaDiaria) { this.tarifaDiaria = tarifaDiaria; }
+    public int getDiasArriendo() { 
+        return diasArriendo;
+    }
+    public void setDiasArriendo(int diasArriendo) { 
+        this.diasArriendo = diasArriendo; 
+    }
 
-    public String getEstado() { return estado; }
+    public double getTarifaDiaria() { 
+        return tarifaDiaria;
+    }
+
+    public void setTarifaDiaria(double tarifaDiaria) { 
+        this.tarifaDiaria = tarifaDiaria;
+    }
+
+    public String getEstado() { 
+        return estado;
+    }
+
     public void setEstado(String estado) { this.estado = estado; }
 }
