@@ -19,6 +19,7 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 
 public class VistaPrincipalNostalgic {
 
@@ -31,6 +32,15 @@ public class VistaPrincipalNostalgic {
     public VistaPrincipalNostalgic() {
         this.controller = new CassetteController();
         this.vistaFormulario = new VistaFormularioNostalgic(this.controller);
+    }
+
+    public void mostrar(Stage primaryStage) {
+        Scene scene = crearEscena();
+        primaryStage.setTitle("Nostalgic Trip — Catálogo y Arriendo de Cassettes");
+        primaryStage.setScene(scene);
+        primaryStage.setMinWidth(980);
+        primaryStage.setMinHeight(580);
+        primaryStage.show();
     }
 
     public Scene crearEscena() {
