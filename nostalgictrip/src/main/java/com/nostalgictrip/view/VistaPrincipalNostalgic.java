@@ -28,7 +28,7 @@ public class VistaPrincipalNostalgic {
     private TableView<Cassette> tablaCassettes;
     private Label lblEstado;
 
-    public VistaPrincipalNostalgic() {
+    public VistaPrincipalNostalgic(CassetteController controller2) {
         this.controller = new CassetteController();
         this.vistaFormulario = new VistaFormularioNostalgic(this.controller);
     }
