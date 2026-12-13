@@ -24,7 +24,7 @@ CREATE TABLE cassette (
     conservacion      VARCHAR2(15),
 
     CONSTRAINT chk_cod_cassette
-        CHECK (REGEXP_LIKE(codigo, '^CAS-[0-9]{3}$')),
+    CHECK (codigo LIKE 'CAS-___' AND LENGTH(codigo) = 7),
     CONSTRAINT chk_estado_cassette
         CHECK (estado IN ('Reserva', 'Arrendado', 'Devuelto')),
     CONSTRAINT chk_tipo_cassette
