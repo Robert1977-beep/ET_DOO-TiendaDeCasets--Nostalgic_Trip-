@@ -1,6 +1,6 @@
 package com.nostalgictrip.model;
 
-public abstract class Cassette implements Multable {
+public abstract class Cassette {
     private String codigo;
     private String titulo;
     private String artista;

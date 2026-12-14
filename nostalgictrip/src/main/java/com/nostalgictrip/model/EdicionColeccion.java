@@ -18,11 +18,6 @@ public class EdicionColeccion extends Cassette {
         return (getDiasArriendo() * (getTarifaDiaria() + extraEdicion)) + 10000.0;
     }
 
-    @Override
-    public double calcularMulta(int diasAtraso) {
-        return diasAtraso > 0 ? diasAtraso * 1500.0 : 0.0;
-    }
-
     public int getNumeroEdicion() {
          return numeroEdicion;
     }

@@ -241,24 +241,6 @@ public class CassetteController {
         return cassette.calcularCostoArriendo();
     }
 
-    public double calcularMulta(Cassette cassette, String diasAtrasoTxt) {
-        if (cassette == null) {
-            ultimoMensaje = "Selecciona un cassette para calcular la multa.";
-            return 0.0;
-        }
-        try {
-            int diasAtraso = Integer.parseInt(diasAtrasoTxt.trim());
-            if (diasAtraso < 0) {
-                ultimoMensaje = "Los días de atraso no pueden ser negativos.";
-                return 0.0;
-            }
-            return cassette.calcularMulta(diasAtraso);
-        } catch (NumberFormatException e) {
-            ultimoMensaje = "Ingresa un número válido de días de atraso.";
-            return 0.0;
-        }
-    }
-
     private boolean esVacio(String valor) {
         return valor == null || valor.isBlank();
     }
