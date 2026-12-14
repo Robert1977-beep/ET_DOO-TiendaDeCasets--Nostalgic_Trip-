@@ -80,4 +80,14 @@ public abstract class Cassette implements Multable {
     }
 
     public void setEstado(String estado) { this.estado = estado; }
+
+    private String rutCliente;
+
+    public String getRutCliente() {
+        return rutCliente;
+    }
+
+    public void setRutCliente(String rutCliente) {
+        this.rutCliente = rutCliente;
+    }
 }

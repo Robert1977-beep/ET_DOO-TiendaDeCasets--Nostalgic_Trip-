@@ -1,3 +1,7 @@
+DROP TABLE arriendo CASCADE CONSTRAINTS;
+DROP TABLE cassette CASCADE CONSTRAINTS;
+DROP TABLE cliente CASCADE CONSTRAINTS;
+
 CREATE TABLE cliente (
     rut      VARCHAR2(15)  PRIMARY KEY,
     nombre   VARCHAR2(80)  NOT NULL,
@@ -22,6 +26,7 @@ CREATE TABLE cassette (
     decada            VARCHAR2(10),
     numero_edicion    NUMBER(3),
     conservacion      VARCHAR2(15),
+    rut_cliente       VARCHAR2(15),
 
     CONSTRAINT chk_cod_cassette
         CHECK (REGEXP_LIKE(codigo, '^CAS-[0-9]{3}$')),
@@ -56,8 +61,3 @@ CREATE TABLE arriendo (
     CONSTRAINT chk_estado_arriendo
         CHECK (estado_arriendo IN ('Reserva', 'Arrendado', 'Devuelto'))
 );
-
-SELECT
-    COUNT(*) AS total_cassettes,
-    SUM(costo_arriendo) AS suma_costo_arriendo
-FROM arriendo;

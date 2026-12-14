@@ -6,6 +6,7 @@ import java.util.List;
 public class Cliente {
     private String rut;
     private String nombre;
+    private String apellido;
     private String telefono;
     private String correo;
     private List<Cassette> arriendosActivos;
@@ -14,9 +15,10 @@ public class Cliente {
         this.arriendosActivos = new ArrayList<>();
     }
 
-    public Cliente(String rut, String nombre, String telefono, String correo) {
+    public Cliente(String rut, String nombre, String apellido, String telefono, String correo) {
         this.rut = rut;
         this.nombre = nombre;
+        this.apellido = apellido;
         this.telefono = telefono;
         this.correo = correo;
         this.arriendosActivos = new ArrayList<>();
@@ -52,6 +54,14 @@ public class Cliente {
 
     public void setNombre(String nombre) { 
         this.nombre = nombre; 
+    }
+
+    public String getApellido(){
+        return apellido;
+    }
+
+    public void setApellido(String apellido){
+        this.apellido = apellido;
     }
 
     public String getTelefono() {

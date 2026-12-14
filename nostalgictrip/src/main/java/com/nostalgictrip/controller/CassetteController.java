@@ -11,7 +11,9 @@ import java.util.List;
 public class CassetteController {
 
     private final CassetteRepository repository;
+    private static final java.util.regex.Pattern Patron_codigo = java.util.regex.Pattern.compile("^CAS-\\d{3}$");
     private String ultimoMensaje;
+
 
     public CassetteController() {
         this.repository = new CassetteRepository();
@@ -32,9 +34,13 @@ public class CassetteController {
     public boolean registrarAlbum(String codigo, String titulo, String artista,
                                   String anioTxt, String duracionTxt, String diasTxt,
                                   String tarifaTxt, String estado,
-                                  String genero, String pistasTxt) {
+                                  String genero, String pistasTxt, String rutCliente) {
         if (esVacio(codigo) || esVacio(titulo) || esVacio(artista) || esVacio(estado) || esVacio(genero)) {
             ultimoMensaje = "Completa todos los campos obligatorios del álbum.";
+            return false;
+        }
+        if(!codigoValido(codigo)){
+            ultimoMensaje = "El codigo debe tener CAS-### (ej: CAS-001)";
             return false;
         }
 
@@ -49,15 +55,28 @@ public class CassetteController {
                 ultimoMensaje = "Año, duración, días, tarifa y pistas deben ser mayores que cero.";
                 return false;
             }
+            if(pistas < 4 || pistas > 40) {
+                ultimoMensaje = "La cantidad debe ser entre 4 y 40.";
+                return false;
+            }
 
             Cassette album = new Album(
-                codigo.trim(), titulo.trim(), artista.trim(),
+                codigo.trim().toUpperCase(), titulo.trim(), artista.trim(),
                 anio, duracion, dias, tarifa, estado.trim(),
                 genero.trim(), pistas
             );
+            if (!esVacio(rutCliente)) {
+                album.setRutCliente(rutCliente.trim());
+            }else{
+                album.setRutCliente(null);
+            }
 
             boolean guardado = repository.guardar(album);
-            ultimoMensaje = guardado ? "Álbum guardado correctamente." : "No se pudo guardar el álbum.";
+            if (guardado) {
+                ultimoMensaje = "Álbum guardado correctamente.";
+            } else {
+                ultimoMensaje = repository.getUltimoError() != null ? repository.getUltimoError() : "No se pudo guardar el álbum.";
+            }
             return guardado;
         } catch (NumberFormatException e) {
             ultimoMensaje = "Revisa los campos numéricos: ingresaste texto donde va un número.";
@@ -71,9 +90,13 @@ public class CassetteController {
     public boolean registrarRecopilatorio(String codigo, String titulo, String artista,
                                           String anioTxt, String duracionTxt, String diasTxt,
                                           String tarifaTxt, String estado,
-                                          String cantidadArtistasTxt, String decada) {
+                                          String cantidadArtistasTxt, String decada, String rutCliente) {
         if (esVacio(codigo) || esVacio(titulo) || esVacio(artista) || esVacio(estado) || esVacio(decada)) {
             ultimoMensaje = "Completa todos los campos obligatorios del recopilatorio.";
+            return false;
+        }
+        if(!codigoValido(codigo)){
+            ultimoMensaje = "El codigo debe tener CAS-### (ej: CAS-001)";
             return false;
         }
 
@@ -88,15 +111,30 @@ public class CassetteController {
                 ultimoMensaje = "Año, duración, días, tarifa y cantidad de artistas deben ser mayores que cero.";
                 return false;
             }
+            if(artistas < 2 || artistas > 20){
+                ultimoMensaje = "La cantidad de artistas debe estar entre 2 y 20";
+                return false;
+            }
 
             Cassette rec = new Recopilatorio(
-                codigo.trim(), titulo.trim(), artista.trim(),
+                codigo.trim().toUpperCase(), titulo.trim(), artista.trim(),
                 anio, duracion, dias, tarifa, estado.trim(),
                 artistas, decada.trim()
             );
-
-            boolean guardado = repository.guardar(rec);
-            ultimoMensaje = guardado ? "Recopilatorio guardado correctamente." : "No se pudo guardar el recopilatorio.";
+            if (!esVacio(rutCliente)) {
+                rec.setRutCliente(rutCliente.trim());
+            }else{
+                rec.setRutCliente(null);
+            }
+            
+            boolean guardado = repository.guardar(rec); 
+            if (guardado) {
+                ultimoMensaje = "Recopilatorio guardado correctamente."; 
+            } else {
+                ultimoMensaje = repository.getUltimoError() != null
+                        ? repository.getUltimoError()
+                        : "No se pudo guardar el recopilatorio."; 
+            }
             return guardado;
         } catch (NumberFormatException e) {
             ultimoMensaje = "Revisa los campos numéricos del recopilatorio.";
@@ -110,9 +148,13 @@ public class CassetteController {
     public boolean registrarEdicionColeccion(String codigo, String titulo, String artista,
                                              String anioTxt, String duracionTxt, String diasTxt,
                                              String tarifaTxt, String estado,
-                                             String numeroEdicionTxt, String conservacion) {
+                                             String numeroEdicionTxt, String conservacion, String rutCliente) {
         if (esVacio(codigo) || esVacio(titulo) || esVacio(artista) || esVacio(estado) || esVacio(conservacion)) {
             ultimoMensaje = "Completa todos los campos obligatorios de la edición de colección.";
+            return false;
+        }
+        if(!codigoValido(codigo)){
+            ultimoMensaje = "El codigo debe tener CAS-### (ej: CAS-001)";
             return false;
         }
 
@@ -127,15 +169,30 @@ public class CassetteController {
                 ultimoMensaje = "Año, duración, días, tarifa y número de edición deben ser mayores que cero.";
                 return false;
             }
+            if(numEdicion < 1 || numEdicion > 500){
+                ultimoMensaje = "El numero de edicion debe ser entre 1 y 500";
+                return false;
+            }
 
             Cassette ed = new EdicionColeccion(
-                codigo.trim(), titulo.trim(), artista.trim(),
+                codigo.trim().toUpperCase(), titulo.trim(), artista.trim(),
                 anio, duracion, dias, tarifa, estado.trim(),
                 numEdicion, conservacion.trim()
             );
+            if (!esVacio(rutCliente)) {
+                ed.setRutCliente(rutCliente.trim());
+            }else{
+                ed.setRutCliente(null);
+            }
 
-            boolean guardado = repository.guardar(ed);
-            ultimoMensaje = guardado ? "Edición de colección guardada correctamente." : "No se pudo guardar la edición.";
+            boolean guardado = repository.guardar(ed); 
+            if (guardado) {
+                ultimoMensaje = "Edicion guardada correctamente."; 
+            } else {
+                ultimoMensaje = repository.getUltimoError() != null
+                        ? repository.getUltimoError()
+                        : "No se pudo guardar la edicion."; 
+            }
             return guardado;
         } catch (NumberFormatException e) {
             ultimoMensaje = "Revisa los campos numéricos de la edición de colección.";
@@ -151,8 +208,19 @@ public class CassetteController {
             ultimoMensaje = "Selecciona un cassette válido para actualizar.";
             return false;
         }
+        if(!codigoValido(cassette.getCodigo())){
+            ultimoMensaje = "El codigo debe tener CAS-### (ej: CAS-001)";
+            return false;
+        }
+        cassette.setCodigo(cassette.getCodigo().trim().toUpperCase());
         boolean actualizado = repository.actualizar(cassette);
-        ultimoMensaje = actualizado ? "Cassette actualizado correctamente." : "No se pudo actualizar el cassette.";
+        if (actualizado) {
+            ultimoMensaje = "Cassette actualizado correctamente.";
+        } else {
+            ultimoMensaje = repository.getUltimoError() != null
+                    ? repository.getUltimoError()
+                    : "No se pudo actualizar el cassette.";
+        }
         return actualizado;
     }
 
@@ -193,5 +261,9 @@ public class CassetteController {
 
     private boolean esVacio(String valor) {
         return valor == null || valor.isBlank();
+    }
+
+    private boolean codigoValido(String codigo){
+        return codigo != null && Patron_codigo.matcher(codigo.trim().toUpperCase()).matches();
     }
 }

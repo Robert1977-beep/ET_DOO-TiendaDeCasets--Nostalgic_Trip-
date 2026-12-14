@@ -12,6 +12,7 @@ import java.util.Optional;
 public class CassetteRepository {
 
     private final ICassetteDAO cassetteDAO;
+    private String ultimoError;
 
     public CassetteRepository() {
         this.cassetteDAO = new CassetteDAOOracle();
@@ -21,13 +22,19 @@ public class CassetteRepository {
         this.cassetteDAO = cassetteDAO;
     }
 
+    public String getUltimoError() {
+        return ultimoError;
+    }
+
     public boolean guardar(Cassette cassette) {
+        ultimoError = null;
         if (cassette == null) {
             return false;
         }
         try {
             return cassetteDAO.insertar(cassette);
         } catch (SQLException e) {
+            ultimoError = e.getMessage();
             System.out.println("Error al guardar cassette en BD: " + e.getMessage());
             return false;
         }
@@ -55,12 +62,14 @@ public class CassetteRepository {
     }
 
     public boolean actualizar(Cassette cassette) {
+        ultimoError = null;
         if (cassette == null) {
             return false;
         }
         try {
             return cassetteDAO.actualizar(cassette);
         } catch (SQLException e) {
+            ultimoError = e.getMessage();
             System.out.println("Error al actualizar cassette en BD: " + e.getMessage());
             return false;
         }

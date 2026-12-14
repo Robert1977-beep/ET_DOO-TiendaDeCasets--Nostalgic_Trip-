@@ -67,7 +67,7 @@ public class VistaPrincipalNostalgic {
 
         cargarDatosEnTabla();
 
-        return new Scene(raiz, 1140, 640);
+        return new Scene(raiz, 1240, 640);
     }
 
     private VBox crearPanelTabla() {
@@ -96,6 +96,13 @@ public class VistaPrincipalNostalgic {
         colDetalle.setCellValueFactory(cell -> new SimpleStringProperty(obtenerDetalleTexto(cell.getValue())));
         colDetalle.setPrefWidth(195);
 
+        TableColumn<Cassette, String> colRutCliente = new TableColumn<>("RUT Cliente");
+        colRutCliente.setCellValueFactory(cell -> {
+            String rut = cell.getValue().getRutCliente();
+            return new SimpleStringProperty((rut == null || rut.isBlank()) ? "-" : rut);
+        });
+        colRutCliente.setPrefWidth(120);
+
         TableColumn<Cassette, String> colCosto = new TableColumn<>("Costo Arriendo");
         colCosto.setCellValueFactory(cell ->
                 new SimpleStringProperty(String.format("$%.0f", controller.calcularCostoArriendo(cell.getValue())))
@@ -107,6 +114,7 @@ public class VistaPrincipalNostalgic {
         tablaCassettes.getColumns().add(colTitulo);
         tablaCassettes.getColumns().add(colArtista);
         tablaCassettes.getColumns().add(colDetalle);
+        tablaCassettes.getColumns().add(colRutCliente);
         tablaCassettes.getColumns().add(colCosto);
 
         tablaCassettes.getSelectionModel().selectedItemProperty().addListener((obs, anterior, seleccionado) -> {

@@ -24,6 +24,7 @@ public class VistaFormularioNostalgic {
     private TextField txtDiasArriendo;
     private TextField txtTarifaDiaria;
     private TextField txtEstado;
+    private TextField txtRutCliente;
 
     private VBox panelAlbum;
     private TextField txtGenero;
@@ -75,7 +76,10 @@ public class VistaFormularioNostalgic {
         txtTarifaDiaria.setPromptText("Ej: 2500");
 
         txtEstado = new TextField();
-        txtEstado.setPromptText("Ej: DISPONIBLE");
+        txtEstado.setPromptText("Reserva / Arrendado / Devuelto");
+
+        txtRutCliente = new TextField();
+        txtRutCliente.setPromptText("Ej: 18.456.789-K");
 
         txtGenero = new TextField();
         txtGenero.setPromptText("Ej: Pop");
@@ -118,6 +122,7 @@ public class VistaFormularioNostalgic {
                 new Label("Días arriendo:"), txtDiasArriendo,
                 new Label("Tarifa diaria ($):"), txtTarifaDiaria,
                 new Label("Estado:"), txtEstado,
+                new Label("RUT Cliente:"), txtRutCliente,
                 panelAlbum,
                 panelRecopilatorio,
                 panelEdicionColeccion
@@ -128,27 +133,28 @@ public class VistaFormularioNostalgic {
 
     public boolean guardarDesdeFormulario() {
         String tipo = cmbTipo.getValue();
+        String rutCliente = txtRutCliente.getText();
 
         if ("ALBUM".equals(tipo)) {
             return controller.registrarAlbum(
                     txtCodigo.getText(), txtTitulo.getText(), txtArtista.getText(),
                     txtAnio.getText(), txtDuracionMin.getText(), txtDiasArriendo.getText(),
                     txtTarifaDiaria.getText(), txtEstado.getText(),
-                    txtGenero.getText(), txtCantidadPistas.getText()
+                    txtGenero.getText(), txtCantidadPistas.getText(),rutCliente
             );
         } else if ("RECOPILATORIO".equals(tipo)) {
             return controller.registrarRecopilatorio(
                     txtCodigo.getText(), txtTitulo.getText(), txtArtista.getText(),
                     txtAnio.getText(), txtDuracionMin.getText(), txtDiasArriendo.getText(),
                     txtTarifaDiaria.getText(), txtEstado.getText(),
-                    txtCantidadArtistas.getText(), txtDecada.getText()
+                    txtCantidadArtistas.getText(), txtDecada.getText(), rutCliente
             );
         } else if ("EDICION_COLECCION".equals(tipo)) {
             return controller.registrarEdicionColeccion(
                     txtCodigo.getText(), txtTitulo.getText(), txtArtista.getText(),
                     txtAnio.getText(), txtDuracionMin.getText(), txtDiasArriendo.getText(),
                     txtTarifaDiaria.getText(), txtEstado.getText(),
-                    txtNumeroEdicion.getText(), txtConservacion.getText()
+                    txtNumeroEdicion.getText(), txtConservacion.getText(), rutCliente
             );
         }
 
@@ -171,6 +177,8 @@ public class VistaFormularioNostalgic {
             int dias = Integer.parseInt(txtDiasArriendo.getText().trim());
             double tarifa = Double.parseDouble(txtTarifaDiaria.getText().trim());
             String estado = txtEstado.getText().trim();
+            String rutTexto = txtRutCliente.getText().trim();
+            String rutCliente = rutTexto.isEmpty() ? null : rutTexto;
 
             Cassette editado = null;
             if ("ALBUM".equals(tipo)) {
@@ -188,6 +196,7 @@ public class VistaFormularioNostalgic {
                 ultimoErrorLocal = "Tipo de cassette no válido para actualizar.";
                 return false;
             }
+            editado.setRutCliente(rutCliente);
             return controller.actualizarCassette(editado);
         } catch (NumberFormatException e) {
             ultimoErrorLocal = "Revisa los campos numéricos antes de actualizar.";
@@ -210,6 +219,7 @@ public class VistaFormularioNostalgic {
         txtDiasArriendo.setText(String.valueOf(seleccionado.getDiasArriendo()));
         txtTarifaDiaria.setText(String.valueOf(seleccionado.getTarifaDiaria()));
         txtEstado.setText(seleccionado.getEstado());
+        txtRutCliente.setText(seleccionado.getRutCliente() != null ? seleccionado.getRutCliente() : "");
 
         limpiarSubcampos();
 
@@ -245,7 +255,12 @@ public class VistaFormularioNostalgic {
         txtDiasArriendo.clear();
         txtTarifaDiaria.clear();
         txtEstado.clear();
+        txtRutCliente.clear();
         limpiarSubcampos();
+    }
+
+    public String getRutCliente() {
+        return txtRutCliente != null ? txtRutCliente.getText().trim() : "";
     }
 
     public String getCodigoSeleccionado() {
