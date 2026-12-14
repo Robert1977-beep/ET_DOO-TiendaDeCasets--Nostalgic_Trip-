@@ -18,11 +18,6 @@ public class Recopilatorio extends Cassette {
         return getDiasArriendo() * (getTarifaDiaria() + 100.0 + extraArtistas);
     }
 
-    @Override
-    public double calcularMulta(int diasAtraso) {
-        return diasAtraso > 0 ? diasAtraso * 600.0 : 0.0;
-    }
-
     public int getCantidadArtistas() {
         return cantidadArtistas;
     }

@@ -52,7 +52,6 @@ CREATE TABLE arriendo (
     codigo_cassette VARCHAR2(7)   NOT NULL,
     estado_arriendo VARCHAR2(15)  NOT NULL,
     costo_arriendo  NUMBER(12,2)  NOT NULL,
-    multa_atraso    NUMBER(12,2)  DEFAULT 0 NOT NULL,
 
     CONSTRAINT fk_arriendo_cliente
         FOREIGN KEY (rut_cliente) REFERENCES cliente(rut),

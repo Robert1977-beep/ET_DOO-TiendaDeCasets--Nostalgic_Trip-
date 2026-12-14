@@ -18,11 +18,6 @@ public class Album extends Cassette {
         return getDiasArriendo() * (getTarifaDiaria() + extra);
     }
 
-    @Override
-    public double calcularMulta(int diasAtraso) {
-        return diasAtraso > 0 ? diasAtraso * 500.0 : 0.0;
-    }
-
     public String getGenero() {
      return genero;
     }
