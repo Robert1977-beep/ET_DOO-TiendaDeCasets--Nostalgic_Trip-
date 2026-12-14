@@ -5,4 +5,10 @@ bin/
 .idea/
 .vscode/
 *.class
+*.jartarget/
+build/
+out/
+bin/
+.idea/
+.vscode/
 *.jar
