@@ -43,7 +43,7 @@ CREATE TABLE cassette (
     CONSTRAINT chk_edicion_col
         CHECK (numero_edicion IS NULL OR numero_edicion BETWEEN 1 AND 500),
     CONSTRAINT chk_conservacion_col
-        CHECK (conservacion IS NULL OR conservacion IN ('Nuevo', 'bueno', 'regular'))
+        CHECK (conservacion IS NULL OR conservacion IN ('Nuevo','Excelente', 'bueno', 'regular'))
 );
 
 CREATE TABLE arriendo (
