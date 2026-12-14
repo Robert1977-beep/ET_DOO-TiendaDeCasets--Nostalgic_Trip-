@@ -96,6 +96,10 @@ public class VistaPrincipalNostalgic {
         colDetalle.setCellValueFactory(cell -> new SimpleStringProperty(obtenerDetalleTexto(cell.getValue())));
         colDetalle.setPrefWidth(195);
 
+        TableColumn<Cassette, String> colEstado = new TableColumn<>("Estado");
+        colEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
+        colEstado.setPrefWidth(100);
+
         TableColumn<Cassette, String> colRutCliente = new TableColumn<>("RUT Cliente");
         colRutCliente.setCellValueFactory(cell -> {
             String rut = cell.getValue().getRutCliente();
@@ -114,6 +118,7 @@ public class VistaPrincipalNostalgic {
         tablaCassettes.getColumns().add(colTitulo);
         tablaCassettes.getColumns().add(colArtista);
         tablaCassettes.getColumns().add(colDetalle);
+        tablaCassettes.getColumns().add(colEstado);
         tablaCassettes.getColumns().add(colRutCliente);
         tablaCassettes.getColumns().add(colCosto);
 
